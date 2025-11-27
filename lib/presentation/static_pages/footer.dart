@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/constants/app_constants.dart';
+import '../../core/constants/route_names.dart';
 
 class Footer extends StatelessWidget {
   const Footer({super.key});
@@ -17,27 +18,27 @@ class Footer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 768;
+    final isMobile = screenWidth < AppConstants.mobileBreakpoint;
 
     return Container(
       color: AppTheme.primaryDark,
-      padding: EdgeInsets.all(isMobile ? 24 : 48),
+      padding: EdgeInsets.all(isMobile ? AppConstants.paddingFooterMobile : AppConstants.paddingFooterDesktop),
       child: Column(
         children: [
           if (!isMobile)
             _buildDesktopFooter(context)
           else
             _buildMobileFooter(context),
-          const SizedBox(height: 32),
+          const SizedBox(height: AppConstants.spacingXXLarge),
           _buildSocialIcons(),
-          const SizedBox(height: 24),
+          const SizedBox(height: AppConstants.spacingXLarge),
           const Divider(color: AppTheme.primary),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppConstants.spacingDefault),
           Text(
-            '© ${DateTime.now().year} Movies. All rights reserved.',
+            '© ${DateTime.now().year} ${AppConstants.appName}. All rights reserved.',
             style: const TextStyle(
               color: AppTheme.primaryLight,
-              fontSize: 14,
+              fontSize: AppConstants.fontSizeDefault,
             ),
             textAlign: TextAlign.center,
           ),
@@ -54,25 +55,25 @@ class Footer extends StatelessWidget {
         _buildFooterColumn(
           'Explore',
           [
-            _FooterLink('Home', '/'),
-            _FooterLink('Bookmarks', '/bookmarks'),
-            _FooterLink('Search', '/search'),
+            _FooterLink('Home', RouteNames.home),
+            _FooterLink('Bookmarks', RouteNames.bookmarks),
+            _FooterLink('Search', RouteNames.search),
           ],
           context,
         ),
         _buildFooterColumn(
           'Company',
           [
-            _FooterLink('About Us', '/about'),
-            _FooterLink('Contact', '/contact'),
+            _FooterLink('About Us', RouteNames.about),
+            _FooterLink('Contact', RouteNames.contact),
           ],
           context,
         ),
         _buildFooterColumn(
           'Legal',
           [
-            _FooterLink('Privacy Policy', '/privacy'),
-            _FooterLink('Terms & Conditions', '/terms'),
+            _FooterLink('Privacy Policy', RouteNames.privacy),
+            _FooterLink('Terms & Conditions', RouteNames.terms),
           ],
           context,
         ),
@@ -88,31 +89,31 @@ class Footer extends StatelessWidget {
         _buildFooterColumn(
           'Explore',
           [
-            _FooterLink('Home', '/'),
-            _FooterLink('Bookmarks', '/bookmarks'),
-            _FooterLink('Search', '/search'),
+            _FooterLink('Home', RouteNames.home),
+            _FooterLink('Bookmarks', RouteNames.bookmarks),
+            _FooterLink('Search', RouteNames.search),
           ],
           context,
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: AppConstants.spacingXLarge),
         _buildFooterColumn(
           'Company',
           [
-            _FooterLink('About Us', '/about'),
-            _FooterLink('Contact', '/contact'),
+            _FooterLink('About Us', RouteNames.about),
+            _FooterLink('Contact', RouteNames.contact),
           ],
           context,
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: AppConstants.spacingXLarge),
         _buildFooterColumn(
           'Legal',
           [
-            _FooterLink('Privacy Policy', '/privacy'),
-            _FooterLink('Terms & Conditions', '/terms'),
+            _FooterLink('Privacy Policy', RouteNames.privacy),
+            _FooterLink('Terms & Conditions', RouteNames.terms),
           ],
           context,
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: AppConstants.spacingXLarge),
         _buildContactColumn(),
       ],
     );
@@ -127,20 +128,20 @@ class Footer extends StatelessWidget {
           title,
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 18,
+            fontSize: AppConstants.fontSizeLarge,
             fontWeight: FontWeight.bold,
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppConstants.spacingDefault),
         ...links.map((link) => Padding(
-              padding: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.only(bottom: AppConstants.spacingSmall),
               child: InkWell(
                 onTap: () => context.go(link.route),
                 child: Text(
                   link.title,
                   style: const TextStyle(
                     color: AppTheme.primaryLight,
-                    fontSize: 14,
+                    fontSize: AppConstants.fontSizeDefault,
                   ),
                 ),
               ),
@@ -157,16 +158,16 @@ class Footer extends StatelessWidget {
           'Contact',
           style: TextStyle(
             color: Colors.white,
-            fontSize: 18,
+            fontSize: AppConstants.fontSizeLarge,
             fontWeight: FontWeight.bold,
           ),
         ),
-        SizedBox(height: 16),
+        SizedBox(height: AppConstants.spacingDefault),
         Text(
           AppConstants.supportEmail,
           style: TextStyle(
             color: AppTheme.primaryLight,
-            fontSize: 14,
+            fontSize: AppConstants.fontSizeDefault,
           ),
         ),
       ],
@@ -177,11 +178,11 @@ class Footer extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _buildSocialIcon(Icons.facebook, 'https://instagram.com'),
-        const SizedBox(width: 24),
-        _buildSocialIcon(Icons.camera_alt, 'https://instagram.com'),
-        const SizedBox(width: 24),
-        _buildSocialIcon(Icons.web, 'https://twitter.com'),
+        _buildSocialIcon(Icons.facebook, AppConstants.twitterUrl),
+        const SizedBox(width: AppConstants.spacingXLarge),
+        _buildSocialIcon(Icons.camera_alt, AppConstants.instagramUrl),
+        const SizedBox(width: AppConstants.spacingXLarge),
+        _buildSocialIcon(Icons.web, AppConstants.linkedinUrl),
       ],
     );
   }
@@ -195,7 +196,7 @@ class Footer extends StatelessWidget {
           color: AppTheme.primary,
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, color: Colors.white, size: 24),
+        child: Icon(icon, color: Colors.white, size: AppConstants.iconSizeDefault),
       ),
     );
   }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/constants/app_constants.dart';
 import '../bloc/bookmarks_bloc.dart';
 import '../../widgets/movie_card.dart';
 
@@ -27,10 +28,10 @@ class _BookmarksPageState extends State<BookmarksPage> {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 768;
+    final isMobile = screenWidth < AppConstants.mobileBreakpoint;
 
     return Padding(
-      padding: EdgeInsets.all(isMobile ? 16 : 32),
+      padding: EdgeInsets.all(isMobile ? AppConstants.paddingMobile : AppConstants.paddingDesktop),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -38,11 +39,11 @@ class _BookmarksPageState extends State<BookmarksPage> {
             'My Bookmarks',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 32,
+              fontSize: AppConstants.fontSizeXXXLarge,
               fontWeight: FontWeight.bold,
             ),
           ).animate().fadeIn().slideX(begin: -0.2, end: 0),
-          const SizedBox(height: 24),
+          const SizedBox(height: AppConstants.spacingXLarge),
           Expanded(
             child: BlocBuilder<BookmarksBloc, BookmarksState>(
               builder: (context, state) {
@@ -77,16 +78,18 @@ class _BookmarksPageState extends State<BookmarksPage> {
   Widget _buildBookmarksGrid(List<dynamic> movies, bool isMobile) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final crossAxisCount = constraints.maxWidth < 768
-            ? 2
-            : (constraints.maxWidth < 1200 ? 3 : 4);
+        final crossAxisCount = constraints.maxWidth < AppConstants.mobileBreakpoint
+            ? AppConstants.gridCrossAxisCountMobile
+            : (constraints.maxWidth < AppConstants.tabletBreakpoint 
+                ? AppConstants.gridCrossAxisCountTablet 
+                : AppConstants.gridCrossAxisCountDesktop);
 
         return GridView.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
-            childAspectRatio: 0.65,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
+            childAspectRatio: AppConstants.gridChildAspectRatio,
+            crossAxisSpacing: AppConstants.gridCrossAxisSpacing,
+            mainAxisSpacing: AppConstants.gridMainAxisSpacing,
           ),
           itemCount: movies.length,
           itemBuilder: (context, index) {
@@ -106,18 +109,18 @@ class _BookmarksPageState extends State<BookmarksPage> {
         children: [
           const Icon(
             Icons.bookmark_border,
-            size: 100,
+            size: AppConstants.iconSizeXLarge,
             color: AppTheme.primaryLight,
-          ).animate().scale(duration: 600.ms),
-          const SizedBox(height: 24),
+          ).animate().scale(duration: AppConstants.animationDelayXLongMs.ms),
+          const SizedBox(height: AppConstants.spacingXLarge),
           const Text(
-            'No bookmarks yet',
+            AppConstants.noBookmarks,
             style: TextStyle(
               color: AppTheme.primaryLight,
-              fontSize: 24,
+              fontSize: AppConstants.fontSizeXLarge,
               fontWeight: FontWeight.bold,
             ),
-          ).animate().fadeIn(delay: 200.ms),
+          ).animate().fadeIn(delay: AppConstants.animationDelayShortMs.ms),
         ],
       ),
     );

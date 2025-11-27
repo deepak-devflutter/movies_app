@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/constants/app_constants.dart';
+import '../../core/constants/route_names.dart';
 import '../../domain/models/movie.dart';
 
 class MovieCard extends StatelessWidget {
@@ -13,7 +15,7 @@ class MovieCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => context.go('/movie/${movie.id}'),
+      onTap: () => context.go(RouteNames.getMovieDetailsRoute(movie.id)),
       child: Container(
         decoration: BoxDecoration(
           color: AppTheme.primary,
@@ -96,8 +98,7 @@ class MovieCard extends StatelessWidget {
         child: IconButton(
           icon: const Icon(Icons.share, color: AppTheme.primaryLight, size: 20),
           onPressed: () {
-            final url = 'https://movies.app/movie/${movie.id}';
-            Share.share('Check out ${movie.title} on Movies!\n$url');
+            Share.share(AppConstants.getMovieShareText(movie.title, movie.id));
           },
           padding: const EdgeInsets.all(8),
           constraints: const BoxConstraints(),

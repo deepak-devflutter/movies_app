@@ -4,6 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../core/di/injection.dart';
 import '../bloc/details_bloc.dart';
 import '../../widgets/error_view.dart';
@@ -44,7 +45,7 @@ class MovieDetailsPage extends StatelessWidget {
   Widget _buildDetailsContent(BuildContext context, DetailsLoaded state) {
     final movie = state.movie;
     final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 768;
+    final isMobile = screenWidth < AppConstants.mobileBreakpoint;
 
     return SingleChildScrollView(
       child: Column(
@@ -52,24 +53,24 @@ class MovieDetailsPage extends StatelessWidget {
         children: [
           _buildHeroSection(movie, isMobile),
           Padding(
-            padding: EdgeInsets.all(isMobile ? 16 : 32),
+            padding: EdgeInsets.all(isMobile ? AppConstants.paddingMobile : AppConstants.paddingDesktop),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildTitle(movie),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppConstants.spacingDefault),
                 _buildMetadata(movie),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppConstants.spacingXLarge),
                 if (movie.genres != null) ...[
                   _buildGenres(movie),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppConstants.spacingXLarge),
                 ],
                 if (movie.tagline?.isNotEmpty ?? false) ...[
                   _buildTagline(movie),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppConstants.spacingXLarge),
                 ],
                 _buildDescription(movie),
-                const SizedBox(height: 32),
+                const SizedBox(height: AppConstants.spacingXXLarge),
                 _buildActionButtons(context, movie, state.isBookmarked),
               ],
             ),
@@ -83,7 +84,7 @@ class MovieDetailsPage extends StatelessWidget {
     return Hero(
       tag: 'movie_${movie.id}',
       child: SizedBox(
-        height: isMobile ? 400 : 600,
+        height: isMobile ? AppConstants.movieBackdropHeightMobile : AppConstants.movieBackdropHeightDesktop,
         width: double.infinity,
         child: CachedNetworkImage(
           imageUrl: movie.backdropUrl,
@@ -92,7 +93,7 @@ class MovieDetailsPage extends StatelessWidget {
           errorWidget: (context, url, error) => Container(
             color: AppTheme.primary,
             child: const Icon(Icons.movie,
-                size: 100, color: AppTheme.primaryLight),
+                size: AppConstants.iconSizeXLarge, color: AppTheme.primaryLight),
           ),
           imageBuilder: (context, imageProvider) => Container(
             decoration: BoxDecoration(
@@ -122,16 +123,16 @@ class MovieDetailsPage extends StatelessWidget {
       movie.title,
       style: const TextStyle(
         color: Colors.white,
-        fontSize: 36,
+        fontSize: AppConstants.fontSizeXXXXLarge,
         fontWeight: FontWeight.bold,
       ),
-    ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.3, end: 0);
+    ).animate().fadeIn(delay: AppConstants.animationDelayShortMs.ms).slideY(begin: 0.3, end: 0);
   }
 
   Widget _buildMetadata(dynamic movie) {
     return Wrap(
-      spacing: 16,
-      runSpacing: 8,
+      spacing: AppConstants.spacingDefault,
+      runSpacing: AppConstants.spacingSmall,
       children: [
         _buildMetadataChip(Icons.calendar_today, movie.releaseYear.toString()),
         _buildMetadataChip(Icons.star, movie.formattedRating),
@@ -151,11 +152,11 @@ class MovieDetailsPage extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: AppTheme.primaryLightAccent, size: 16),
+          Icon(icon, color: AppTheme.primaryLightAccent, size: AppConstants.iconSizeSmall),
           const SizedBox(width: 6),
           Text(
             text,
-            style: const TextStyle(color: Colors.white, fontSize: 14),
+            style: const TextStyle(color: Colors.white, fontSize: AppConstants.fontSizeDefault),
           ),
         ],
       ),
@@ -167,10 +168,10 @@ class MovieDetailsPage extends StatelessWidget {
       '"${movie.tagline}"',
       style: const TextStyle(
         color: AppTheme.primaryLight,
-        fontSize: 18,
+        fontSize: AppConstants.fontSizeLarge,
         fontStyle: FontStyle.italic,
       ),
-    ).animate().fadeIn(delay: 350.ms);
+    ).animate().fadeIn(delay: AppConstants.animationDelayMediumMs.ms);
   }
 
   Widget _buildGenres(dynamic movie) {
@@ -186,7 +187,7 @@ class MovieDetailsPage extends StatelessWidget {
           ),
           child: Text(
             genre,
-            style: const TextStyle(color: Colors.white, fontSize: 14),
+            style: const TextStyle(color: Colors.white, fontSize: AppConstants.fontSizeDefault),
           ),
         );
       }).toList(),
@@ -201,21 +202,21 @@ class MovieDetailsPage extends StatelessWidget {
           'Overview',
           style: TextStyle(
             color: Colors.white,
-            fontSize: 24,
+            fontSize: AppConstants.fontSizeXLarge,
             fontWeight: FontWeight.bold,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppConstants.spacingMedium),
         Text(
           movie.overview,
           style: const TextStyle(
             color: AppTheme.primaryLight,
-            fontSize: 16,
+            fontSize: AppConstants.fontSizeMedium,
             height: 1.6,
           ),
         ),
       ],
-    ).animate().fadeIn(delay: 500.ms);
+    ).animate().fadeIn(delay: AppConstants.animationDelayLongMs.ms);
   }
 
   Widget _buildActionButtons(
@@ -239,12 +240,11 @@ class MovieDetailsPage extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 16),
+        const SizedBox(width: AppConstants.spacingDefault),
         Expanded(
           child: OutlinedButton.icon(
             onPressed: () {
-              final url = 'https://movies.app/movie/${movie.id}';
-              Share.share('Check out ${movie.title} on Movies!\n$url');
+              Share.share(AppConstants.getMovieShareText(movie.title, movie.id));
             },
             icon: const Icon(Icons.share),
             label: const Text('Share'),
@@ -259,6 +259,6 @@ class MovieDetailsPage extends StatelessWidget {
           ),
         ),
       ],
-    ).animate().fadeIn(delay: 600.ms).slideY(begin: 0.3, end: 0);
+    ).animate().fadeIn(delay: AppConstants.animationDelayXLongMs.ms).slideY(begin: 0.3, end: 0);
   }
 }

@@ -2,7 +2,7 @@ class ApiConstants {
 
   static const String baseUrl = 'https://api.themoviedb.org/3';
 
-  /// TODO: we can make is more secure by using ENV
+  /// TODO: we can store them secure in .ENV
   static const String apiKey = 'bbaa09c6edecc4813aaf18005bb9ea87';
   static const String accessToken = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiYmFhMDljNmVkZWNjNDgxM2FhZjE4MDA1YmI5ZWE4NyIsIm5iZiI6MTc2NDE4NzIxMi44MTIsInN1YiI6IjY5Mjc1YzRjZTBjNGNhZmY5MWE3NTkwNCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.9pE9bIknb8_DftzlAKNN1_dC52GhRUFnKs11aAvzFU8';
 

@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'dart:async';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/constants/app_constants.dart';
 import '../bloc/search_bloc.dart';
 import '../../widgets/movie_card.dart';
-import '../../widgets/loading_shimmer.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -28,7 +28,7 @@ class _SearchPageState extends State<SearchPage> {
   void _onSearchChanged(String query) {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
 
-    _debounce = Timer(const Duration(milliseconds: 500), () {
+    _debounce = Timer(const Duration(milliseconds: AppConstants.searchDebounceMs), () {
       context.read<SearchBloc>().add(SearchQueryChanged(query));
     });
   }
@@ -36,10 +36,10 @@ class _SearchPageState extends State<SearchPage> {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 768;
+    final isMobile = screenWidth < AppConstants.mobileBreakpoint;
 
     return Padding(
-      padding: EdgeInsets.all(isMobile ? 16 : 32),
+      padding: EdgeInsets.all(isMobile ? AppConstants.paddingMobile : AppConstants.paddingDesktop),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -47,13 +47,13 @@ class _SearchPageState extends State<SearchPage> {
             'Search Movies',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 32,
+              fontSize: AppConstants.fontSizeXXXLarge,
               fontWeight: FontWeight.bold,
             ),
           ).animate().fadeIn().slideX(begin: -0.2, end: 0),
-          const SizedBox(height: 24),
+          const SizedBox(height: AppConstants.spacingXLarge),
           _buildSearchField(),
-          const SizedBox(height: 32),
+          const SizedBox(height: AppConstants.spacingXXLarge),
           Expanded(
             child: BlocBuilder<SearchBloc, SearchState>(
               builder: (context, state) {
@@ -89,7 +89,7 @@ class _SearchPageState extends State<SearchPage> {
       onChanged: _onSearchChanged,
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
-        hintText: 'Search for movies...',
+        hintText: AppConstants.searchPlaceholder,
         hintStyle: const TextStyle(color: AppTheme.primaryLight),
         prefixIcon: const Icon(Icons.search, color: AppTheme.primaryLight),
         suffixIcon: _searchController.text.isNotEmpty
@@ -110,7 +110,7 @@ class _SearchPageState extends State<SearchPage> {
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       ),
-    ).animate().fadeIn(delay: 200.ms);
+    ).animate().fadeIn(delay: AppConstants.animationDelayShortMs.ms);
   }
 
   Widget _buildSearchResults(List<dynamic> movies, bool isMobile) {
@@ -120,16 +120,18 @@ class _SearchPageState extends State<SearchPage> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final crossAxisCount = constraints.maxWidth < 768
-            ? 2
-            : (constraints.maxWidth < 1200 ? 3 : 4);
+        final crossAxisCount = constraints.maxWidth < AppConstants.mobileBreakpoint
+            ? AppConstants.gridCrossAxisCountMobile
+            : (constraints.maxWidth < AppConstants.tabletBreakpoint 
+                ? AppConstants.gridCrossAxisCountTablet 
+                : AppConstants.gridCrossAxisCountDesktop);
 
         return GridView.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
-            childAspectRatio: 0.65,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
+            childAspectRatio: AppConstants.gridChildAspectRatio,
+            crossAxisSpacing: AppConstants.gridCrossAxisSpacing,
+            mainAxisSpacing: AppConstants.gridMainAxisSpacing,
           ),
           itemCount: movies.length,
           itemBuilder: (context, index) {
@@ -149,18 +151,18 @@ class _SearchPageState extends State<SearchPage> {
         children: [
           const Icon(
             Icons.search,
-            size: 100,
+            size: AppConstants.iconSizeXLarge,
             color: AppTheme.primaryLight,
-          ).animate().scale(duration: 600.ms),
-          const SizedBox(height: 24),
+          ).animate().scale(duration: AppConstants.animationDelayXLongMs.ms),
+          const SizedBox(height: AppConstants.spacingXLarge),
           const Text(
-            'Search for movies',
+            AppConstants.searchForMovies,
             style: TextStyle(
               color: AppTheme.primaryLight,
-              fontSize: 24,
+              fontSize: AppConstants.fontSizeXLarge,
               fontWeight: FontWeight.bold,
             ),
-          ).animate().fadeIn(delay: 200.ms),
+          ).animate().fadeIn(delay: AppConstants.animationDelayShortMs.ms),
         ],
       ),
     );
@@ -173,18 +175,18 @@ class _SearchPageState extends State<SearchPage> {
         children: [
           const Icon(
             Icons.movie_filter_outlined,
-            size: 100,
+            size: AppConstants.iconSizeXLarge,
             color: AppTheme.primaryLight,
-          ).animate().scale(duration: 600.ms),
-          const SizedBox(height: 24),
+          ).animate().scale(duration: AppConstants.animationDelayXLongMs.ms),
+          const SizedBox(height: AppConstants.spacingXLarge),
           const Text(
-            'No results found',
+            AppConstants.noSearchResults,
             style: TextStyle(
               color: AppTheme.primaryLight,
-              fontSize: 24,
+              fontSize: AppConstants.fontSizeXLarge,
               fontWeight: FontWeight.bold,
             ),
-          ).animate().fadeIn(delay: 200.ms),
+          ).animate().fadeIn(delay: AppConstants.animationDelayShortMs.ms),
         ],
       ),
     );

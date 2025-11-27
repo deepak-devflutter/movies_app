@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movies_app/core/constants/app_constants.dart';
 import 'package:movies_app/core/constants/route_names.dart';
-import '../../presentation/static_pages/footer.dart';
 import '../theme/app_theme.dart';
 
 class MainLayout extends StatelessWidget {
@@ -12,7 +11,7 @@ class MainLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 768;
+    final isMobile = MediaQuery.of(context).size.width < AppConstants.mobileBreakpoint;
 
     return Scaffold(
       appBar: AppBar(
@@ -23,13 +22,13 @@ class MainLayout extends StatelessWidget {
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.movie, color: AppTheme.primaryLightAccent, size: 28),
-              SizedBox(width: 8),
+              Icon(Icons.movie, color: AppTheme.primaryLightAccent, size: AppConstants.iconSizeMedium),
+              SizedBox(width: AppConstants.spacingSmall),
               Text(
                 AppConstants.appName,
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 24,
+                  fontSize: AppConstants.fontSizeXLarge,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -84,19 +83,19 @@ class MainLayout extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.movie, color: AppTheme.primaryLightAccent, size: 48),
-                SizedBox(height: 8),
+                Icon(Icons.movie, color: AppTheme.primaryLightAccent, size: AppConstants.iconSizeLarge),
+                SizedBox(height: AppConstants.spacingSmall),
                 Text(
                   AppConstants.appName,
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 24,
+                    fontSize: AppConstants.fontSizeXLarge,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
                   AppConstants.appTagline,
-                  style: TextStyle(color: AppTheme.primaryLight, fontSize: 12),
+                  style: TextStyle(color: AppTheme.primaryLight, fontSize: AppConstants.fontSizeSmall),
                 ),
               ],
             ),
