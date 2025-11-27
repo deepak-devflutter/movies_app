@@ -33,21 +33,21 @@ class AboutPage extends StatelessWidget {
                   icon: Icons.movie_creation,
                   title: 'Our Vision',
                   description:
-                  'Movies is a next-generation social movies platform where users share, discover, and explore film and television production. We believe in the power of storytelling and the magic of cinema.',
+                      'Movies is a next-generation social movies platform where users share, discover, and explore film and television production. We believe in the power of storytelling and the magic of cinema.',
                 ).animate().fadeIn(delay: 200.ms),
                 const SizedBox(height: 24),
                 _buildCard(
                   icon: Icons.groups,
                   title: 'Community First',
                   description:
-                  'We\'re building a community of film enthusiasts, critics, and casual viewers who want to connect over their love of movies. Share your thoughts, discover hidden gems, and connect with fellow cinephiles.',
+                      'We\'re building a community of film enthusiasts, critics, and casual viewers who want to connect over their love of movies. Share your thoughts, discover hidden gems, and connect with fellow cinephiles.',
                 ).animate().fadeIn(delay: 400.ms),
                 const SizedBox(height: 24),
                 _buildCard(
                   icon: Icons.lightbulb,
                   title: 'Innovation',
                   description:
-                  'Using cutting-edge technology, we\'re creating an experience that\'s fast, beautiful, and works everywhere. From web to mobile, we\'re making movie discovery seamless and enjoyable.',
+                      'Using cutting-edge technology, we\'re creating an experience that\'s fast, beautiful, and works everywhere. From web to mobile, we\'re making movie discovery seamless and enjoyable.',
                 ).animate().fadeIn(delay: 600.ms),
               ],
             ),
@@ -102,7 +102,7 @@ class AboutPage extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   description,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: AppTheme.primaryLight,
                     fontSize: 16,
                     height: 1.6,

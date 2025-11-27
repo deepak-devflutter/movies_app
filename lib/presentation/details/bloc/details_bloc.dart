@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import '../../../domain/models/movie.dart';
 import '../../../domain/usecases/get_movie_details.dart';
 import '../../../domain/usecases/toggle_bookmark.dart';
+import '../../../domain/usecases/is_bookmarked.dart';
 
 // Events
 abstract class DetailsEvent extends Equatable {
@@ -66,10 +67,12 @@ class DetailsError extends DetailsState {
 class DetailsBloc extends Bloc<DetailsEvent, DetailsState> {
   final GetMovieDetails getMovieDetails;
   final ToggleBookmark toggleBookmark;
+  final IsBookmarked isBookmarked;
 
   DetailsBloc({
     required this.getMovieDetails,
     required this.toggleBookmark,
+    required this.isBookmarked,
   }) : super(DetailsInitial()) {
     on<LoadMovieDetails>(_onLoadMovieDetails);
     on<ToggleMovieBookmark>(_onToggleMovieBookmark);
@@ -107,7 +110,6 @@ class DetailsBloc extends Bloc<DetailsEvent, DetailsState> {
   }
 
   Future<bool> _checkIfBookmarked(int movieId) async {
-    // This should be implemented through repository
-    return false;
+    return await isBookmarked(movieId);
   }
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'core/router/router.dart';
 import 'core/theme/app_theme.dart';
@@ -38,15 +37,12 @@ class MoviesApp extends StatelessWidget {
         BlocProvider(
           create: (_) => getIt<HomeBloc>()..add(LoadHomeData()),
         ),
-
         BlocProvider(
           create: (_) => getIt<SearchBloc>(),
         ),
-
         BlocProvider(
           create: (_) => getIt<DetailsBloc>(),
         ),
-
         BlocProvider(
           create: (_) => getIt<BookmarksBloc>()..add(LoadBookmarks()),
         ),

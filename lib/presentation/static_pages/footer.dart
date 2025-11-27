@@ -35,7 +35,7 @@ class Footer extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             '© ${DateTime.now().year} Movies. All rights reserved.',
-            style: TextStyle(
+            style: const TextStyle(
               color: AppTheme.primaryLight,
               fontSize: 14,
             ),
@@ -118,7 +118,8 @@ class Footer extends StatelessWidget {
     );
   }
 
-  Widget _buildFooterColumn(String title, List<_FooterLink> links, BuildContext context) {
+  Widget _buildFooterColumn(
+      String title, List<_FooterLink> links, BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -132,27 +133,27 @@ class Footer extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         ...links.map((link) => Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: InkWell(
-            onTap: () => context.go(link.route),
-            child: Text(
-              link.title,
-              style: TextStyle(
-                color: AppTheme.primaryLight,
-                fontSize: 14,
+              padding: const EdgeInsets.only(bottom: 8),
+              child: InkWell(
+                onTap: () => context.go(link.route),
+                child: Text(
+                  link.title,
+                  style: const TextStyle(
+                    color: AppTheme.primaryLight,
+                    fontSize: 14,
+                  ),
+                ),
               ),
-            ),
-          ),
-        )),
+            )),
       ],
     );
   }
 
   Widget _buildContactColumn() {
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Contact',
           style: TextStyle(
             color: Colors.white,
@@ -160,7 +161,7 @@ class Footer extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: 16),
         Text(
           AppConstants.supportEmail,
           style: TextStyle(
@@ -190,7 +191,7 @@ class Footer extends StatelessWidget {
       onTap: () => _launchUrl(url),
       child: Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: AppTheme.primary,
           shape: BoxShape.circle,
         ),

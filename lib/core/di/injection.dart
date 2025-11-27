@@ -12,6 +12,7 @@ import '../../domain/usecases/search_movies.dart';
 import '../../domain/usecases/get_movie_details.dart';
 import '../../domain/usecases/toggle_bookmark.dart';
 import '../../domain/usecases/get_bookmarks.dart';
+import '../../domain/usecases/is_bookmarked.dart';
 import '../../presentation/home/bloc/home_bloc.dart';
 import '../../presentation/search/bloc/search_bloc.dart';
 import '../../presentation/details/bloc/details_bloc.dart';
@@ -96,6 +97,11 @@ Future<void> setupDependencies() async {
         () => GetBookmarks(getIt<MovieRepository>()),
   );
 
+  // Is Bookmarked Use Case
+  getIt.registerLazySingleton<IsBookmarked>(
+        () => IsBookmarked(getIt<MovieRepository>()),
+  );
+
   //  BLoCs 
 
   // Home BLoC (Factory - new instance each time)
@@ -118,6 +124,7 @@ Future<void> setupDependencies() async {
         () => DetailsBloc(
       getMovieDetails: getIt<GetMovieDetails>(),
       toggleBookmark: getIt<ToggleBookmark>(),
+      isBookmarked: getIt<IsBookmarked>(),
     ),
   );
 

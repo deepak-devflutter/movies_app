@@ -30,7 +30,7 @@ class PrivacyPage extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   'Last updated: ${DateTime.now().year}',
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: AppTheme.primaryLight,
                     fontSize: 14,
                   ),

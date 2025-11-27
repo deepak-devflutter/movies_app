@@ -69,7 +69,7 @@ class _SearchPageState extends State<SearchPage> {
                   return Center(
                     child: Text(
                       state.message,
-                      style: TextStyle(color: AppTheme.primaryLight),
+                      style: const TextStyle(color: AppTheme.primaryLight),
                     ),
                   );
                 } else {
@@ -94,12 +94,12 @@ class _SearchPageState extends State<SearchPage> {
         prefixIcon: const Icon(Icons.search, color: AppTheme.primaryLight),
         suffixIcon: _searchController.text.isNotEmpty
             ? IconButton(
-          icon: const Icon(Icons.clear, color: AppTheme.primaryLight),
-          onPressed: () {
-            _searchController.clear();
-            context.read<SearchBloc>().add(ClearSearch());
-          },
-        )
+                icon: const Icon(Icons.clear, color: AppTheme.primaryLight),
+                onPressed: () {
+                  _searchController.clear();
+                  context.read<SearchBloc>().add(ClearSearch());
+                },
+              )
             : null,
         filled: true,
         fillColor: AppTheme.primary,
@@ -107,7 +107,8 @@ class _SearchPageState extends State<SearchPage> {
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       ),
     ).animate().fadeIn(delay: 200.ms);
   }

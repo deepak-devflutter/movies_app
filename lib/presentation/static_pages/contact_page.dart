@@ -3,7 +3,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme.dart';
 
-
 class ContactPage extends StatelessWidget {
   const ContactPage({super.key});
 
@@ -174,7 +173,7 @@ class ContactPage extends StatelessWidget {
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: AppTheme.primaryLight),
+        labelStyle: const TextStyle(color: AppTheme.primaryLight),
         filled: true,
         fillColor: AppTheme.primaryDark,
         border: OutlineInputBorder(

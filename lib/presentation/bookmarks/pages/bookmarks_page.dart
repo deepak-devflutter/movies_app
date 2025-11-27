@@ -5,8 +5,24 @@ import '../../../core/theme/app_theme.dart';
 import '../bloc/bookmarks_bloc.dart';
 import '../../widgets/movie_card.dart';
 
-class BookmarksPage extends StatelessWidget {
+class BookmarksPage extends StatefulWidget {
   const BookmarksPage({super.key});
+
+  @override
+  State<BookmarksPage> createState() => _BookmarksPageState();
+}
+
+class _BookmarksPageState extends State<BookmarksPage> {
+  @override
+  void initState() {
+    super.initState();
+    // Reload bookmarks when page is opened
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<BookmarksBloc>().add(LoadBookmarks());
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +61,7 @@ class BookmarksPage extends StatelessWidget {
                   return Center(
                     child: Text(
                       state.message,
-                      style: TextStyle(color: AppTheme.primaryLight),
+                      style: const TextStyle(color: AppTheme.primaryLight),
                     ),
                   );
                 }

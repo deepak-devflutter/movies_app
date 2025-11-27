@@ -16,12 +16,14 @@ class MovieDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<DetailsBloc>()..add(LoadMovieDetails(int.parse(movieId))),
+      create: (_) =>
+          getIt<DetailsBloc>()..add(LoadMovieDetails(int.parse(movieId))),
       child: BlocBuilder<DetailsBloc, DetailsState>(
         builder: (context, state) {
           if (state is DetailsLoading) {
             return const Center(
-              child: CircularProgressIndicator(color: AppTheme.primaryLightAccent),
+              child:
+                  CircularProgressIndicator(color: AppTheme.primaryLightAccent),
             );
           } else if (state is DetailsLoaded) {
             return _buildDetailsContent(context, state);
@@ -29,8 +31,8 @@ class MovieDetailsPage extends StatelessWidget {
             return ErrorView(
               message: state.message,
               onRetry: () => context.read<DetailsBloc>().add(
-                LoadMovieDetails(int.parse(movieId)),
-              ),
+                    LoadMovieDetails(int.parse(movieId)),
+                  ),
             );
           }
           return const SizedBox.shrink();
@@ -89,7 +91,8 @@ class MovieDetailsPage extends StatelessWidget {
           placeholder: (context, url) => Container(color: AppTheme.primary),
           errorWidget: (context, url, error) => Container(
             color: AppTheme.primary,
-            child: const Icon(Icons.movie, size: 100, color: AppTheme.primaryLight),
+            child: const Icon(Icons.movie,
+                size: 100, color: AppTheme.primaryLight),
           ),
           imageBuilder: (context, imageProvider) => Container(
             decoration: BoxDecoration(
@@ -162,7 +165,7 @@ class MovieDetailsPage extends StatelessWidget {
   Widget _buildTagline(dynamic movie) {
     return Text(
       '"${movie.tagline}"',
-      style: TextStyle(
+      style: const TextStyle(
         color: AppTheme.primaryLight,
         fontSize: 18,
         fontStyle: FontStyle.italic,
@@ -215,7 +218,8 @@ class MovieDetailsPage extends StatelessWidget {
     ).animate().fadeIn(delay: 500.ms);
   }
 
-  Widget _buildActionButtons(BuildContext context, dynamic movie, bool isBookmarked) {
+  Widget _buildActionButtons(
+      BuildContext context, dynamic movie, bool isBookmarked) {
     return Row(
       children: [
         Expanded(

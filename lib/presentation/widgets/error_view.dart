@@ -20,15 +20,15 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.error_outline,
               size: 100,
               color: AppTheme.primaryLight,
             ).animate().scale(duration: 600.ms),
             const SizedBox(height: 24),
-            Text(
+            const Text(
               'Oops!',
-              style: const TextStyle(
+              style: TextStyle(
                 color: Colors.white,
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
@@ -37,7 +37,7 @@ class ErrorView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               message,
-              style: TextStyle(
+              style: const TextStyle(
                 color: AppTheme.primaryLight,
                 fontSize: 16,
               ),
@@ -60,7 +60,10 @@ class ErrorView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-              ).animate().fadeIn(delay: 600.ms).scale(begin: const Offset(0.8, 0.8)),
+              )
+                  .animate()
+                  .fadeIn(delay: 600.ms)
+                  .scale(begin: const Offset(0.8, 0.8)),
             ],
           ],
         ),

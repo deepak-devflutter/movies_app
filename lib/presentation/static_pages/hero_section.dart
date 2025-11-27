@@ -13,7 +13,8 @@ class HeroSection extends StatefulWidget {
   State<HeroSection> createState() => _HeroSectionState();
 }
 
-class _HeroSectionState extends State<HeroSection> with SingleTickerProviderStateMixin {
+class _HeroSectionState extends State<HeroSection>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animController;
   bool _showAppStoreButtons = false;
 
@@ -31,7 +32,7 @@ class _HeroSectionState extends State<HeroSection> with SingleTickerProviderStat
   void _checkPlatform() {
     if (kIsWeb) {
       try {
-        final isDesktop =!Platform.isAndroid && !Platform.isIOS;
+        final isDesktop = !Platform.isAndroid && !Platform.isIOS;
         setState(() => _showAppStoreButtons = isDesktop);
       } catch (e) {
         setState(() => _showAppStoreButtons = true);
@@ -50,7 +51,7 @@ class _HeroSectionState extends State<HeroSection> with SingleTickerProviderStat
     final screenWidth = MediaQuery.of(context).size.width;
     final isMobile = screenWidth < 768;
 
-    return Container(
+    return SizedBox(
       height: isMobile ? 500 : 700,
       width: double.infinity,
       child: Stack(
@@ -71,7 +72,7 @@ class _HeroSectionState extends State<HeroSection> with SingleTickerProviderStat
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
+              colors: const [
                 AppTheme.primaryDark,
                 AppTheme.primaryDarkAccent,
                 AppTheme.primaryAccent,
@@ -166,19 +167,20 @@ class _HeroSectionState extends State<HeroSection> with SingleTickerProviderStat
           'Download on the',
           'App Store',
           Icons.apple,
-              () {},
+          () {},
         ),
         _buildStoreButton(
           'GET IT ON',
           'Google Play',
           Icons.play_arrow,
-              () {},
+          () {},
         ),
       ],
     ).animate().fadeIn(delay: 800.ms).slideY(begin: 0.3, end: 0);
   }
 
-  Widget _buildStoreButton(String prefix, String store, IconData icon, VoidCallback onTap) {
+  Widget _buildStoreButton(
+      String prefix, String store, IconData icon, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
       child: Container(
