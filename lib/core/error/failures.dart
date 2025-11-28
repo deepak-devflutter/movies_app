@@ -1,10 +1,12 @@
+import 'package:movies_app/core/constants/app_constants.dart';
+
 abstract class Failure {
   final String message;
   const Failure(this.message);
 }
 
 class ServerFailure extends Failure {
-  const ServerFailure([super.message = 'Server error occurred']);
+  const ServerFailure([super.message = AppConstants.serverErrorMessage]);
 }
 
 class CacheFailure extends Failure {

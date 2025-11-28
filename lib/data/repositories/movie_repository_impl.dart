@@ -109,7 +109,7 @@ class MovieRepositoryImpl implements MovieRepository {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.connectionTimeout ||
           e.type == DioExceptionType.connectionError) {
-        return const Result.failure(NetworkFailure());
+        return const Result.failure(ServerFailure());
       }
       return Result.failure(ServerFailure(e.message ?? 'Unknown error'));
     } catch (e) {

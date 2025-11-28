@@ -56,7 +56,7 @@ class AppConstants {
   static const String genericErrorMessage = 'An error occurred. Please try again.';
   static const String networkErrorMessage = 'No internet connection. Please check your network.';
   static const String timeoutErrorMessage = 'Request timeout. Please try again.';
-  static const String serverErrorMessage = 'Server error. Please try again later.';
+  static const String serverErrorMessage = 'Server error. Please try again.';
   static const String notFoundErrorMessage = 'Resource not found.';
 
   //  Success Messages 
