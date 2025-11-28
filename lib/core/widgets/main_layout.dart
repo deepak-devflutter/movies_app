@@ -62,12 +62,7 @@ class MainLayout extends StatelessWidget {
         ],
       ),
       drawer: isMobile ? _buildDrawer(context) : null,
-      body: Column(
-        children: [
-          Expanded(child: child),
-          // const Footer(),
-        ],
-      ),
+      body: child,
     );
   }
 

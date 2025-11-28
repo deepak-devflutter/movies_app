@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:movies_app/presentation/static_pages/footer.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../static_pages/hero_section.dart';
@@ -47,6 +48,7 @@ class HomePage extends StatelessWidget {
                 return const SizedBox.shrink();
               },
             ),
+            const Footer(),
           ],
         ),
       ),

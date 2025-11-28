@@ -98,7 +98,9 @@ class MovieCard extends StatelessWidget {
         child: IconButton(
           icon: const Icon(Icons.share, color: AppTheme.primaryLight, size: 20),
           onPressed: () {
-            Share.share(AppConstants.getMovieShareText(movie.title, movie.id));
+            Share.share(
+                subject: AppConstants.appName,
+                AppConstants.getMovieShareText(movie.title, movie.id));
           },
           padding: const EdgeInsets.all(8),
           constraints: const BoxConstraints(),

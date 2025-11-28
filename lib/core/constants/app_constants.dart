@@ -3,7 +3,7 @@ class AppConstants {
   static const String appTagline = 'Film & Television Production';
 
 
-  static const String supportEmail = 'support@movies.app';
+  static const String supportEmail = 'deepak.devflutter@gmail.com';
   static const String websiteUrl = 'https://movies.app';
 
 

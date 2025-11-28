@@ -5,65 +5,9 @@ import '../../../domain/usecases/get_movie_details.dart';
 import '../../../domain/usecases/toggle_bookmark.dart';
 import '../../../domain/usecases/is_bookmarked.dart';
 
-// Events
-abstract class DetailsEvent extends Equatable {
-  @override
-  List<Object?> get props => [];
-}
+part 'details_events.dart';
+part 'details_states.dart';
 
-class LoadMovieDetails extends DetailsEvent {
-  final int movieId;
-
-  LoadMovieDetails(this.movieId);
-
-  @override
-  List<Object?> get props => [movieId];
-}
-
-class ToggleMovieBookmark extends DetailsEvent {
-  final Movie movie;
-
-  ToggleMovieBookmark(this.movie);
-
-  @override
-  List<Object?> get props => [movie];
-}
-
-// States
-abstract class DetailsState extends Equatable {
-  @override
-  List<Object?> get props => [];
-}
-
-class DetailsInitial extends DetailsState {}
-class DetailsLoading extends DetailsState {}
-class DetailsLoaded extends DetailsState {
-  final Movie movie;
-  final bool isBookmarked;
-
-  DetailsLoaded({required this.movie, required this.isBookmarked});
-
-  DetailsLoaded copyWith({Movie? movie, bool? isBookmarked}) {
-    return DetailsLoaded(
-      movie: movie ?? this.movie,
-      isBookmarked: isBookmarked ?? this.isBookmarked,
-    );
-  }
-
-  @override
-  List<Object?> get props => [movie, isBookmarked];
-}
-
-class DetailsError extends DetailsState {
-  final String message;
-
-  DetailsError(this.message);
-
-  @override
-  List<Object?> get props => [message];
-}
-
-// BLoC
 class DetailsBloc extends Bloc<DetailsEvent, DetailsState> {
   final GetMovieDetails getMovieDetails;
   final ToggleBookmark toggleBookmark;

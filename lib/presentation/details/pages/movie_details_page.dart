@@ -244,7 +244,9 @@ class MovieDetailsPage extends StatelessWidget {
         Expanded(
           child: OutlinedButton.icon(
             onPressed: () {
-              Share.share(AppConstants.getMovieShareText(movie.title, movie.id));
+              Share.share(
+                  subject: AppConstants.appName,
+                  AppConstants.getMovieShareText(movie.title, movie.id));
             },
             icon: const Icon(Icons.share),
             label: const Text('Share'),

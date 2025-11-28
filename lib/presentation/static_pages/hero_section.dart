@@ -98,8 +98,8 @@ class _HeroSectionState extends State<HeroSection>
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Colors.black.withOpacity(0.3),
-            Colors.black.withOpacity(0.7),
+            Colors.black.withValues(alpha: 0.3),
+            Colors.black.withValues(alpha:0.7),
           ],
         ),
       ),
@@ -190,7 +190,7 @@ class _HeroSectionState extends State<HeroSection>
           borderRadius: BorderRadius.circular(8),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha:0.3),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),
